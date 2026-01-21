@@ -445,8 +445,12 @@ class JMM_Admin {
         }
         ?>
         <div id="jmm-marker-location-notice" style="padding: 15px; background: #fff3cd; border-left: 4px solid #ffc107; margin-bottom: 15px; <?php echo $selected_map ? 'display:none;' : ''; ?>">
-            <strong><?php _e('Please select a map first!', 'jejer-map-marker'); ?></strong>
-            <p style="margin: 5px 0 0 0;"><?php _e('Select a map from the "Assign to Map" box on the right sidebar, then the map preview will appear here.', 'jejer-map-marker'); ?></p>
+            <strong><?php _e('How to set marker location:', 'jejer-map-marker'); ?></strong>
+            <ol style="margin: 10px 0 0 20px; padding: 0;">
+                <li><?php _e('Select a map from the "Assign to Map" box on the right sidebar', 'jejer-map-marker'); ?></li>
+                <li><?php _e('Click "Save Draft" or "Publish" to save your selection', 'jejer-map-marker'); ?></li>
+                <li><?php _e('The map preview will appear here for you to set the marker position', 'jejer-map-marker'); ?></li>
+            </ol>
         </div>
 
         <div id="jmm-marker-location-fields" style="<?php echo !$selected_map ? 'display:none;' : ''; ?>">
@@ -593,6 +597,7 @@ class JMM_Admin {
      */
     public static function render_marker_map_meta_box($post) {
         $selected_map = get_post_meta($post->ID, '_jmm_marker_map', true);
+        $is_new_post = $post->post_status === 'auto-draft';
 
         $maps = get_posts(array(
             'post_type'      => 'jmm_map',
@@ -611,6 +616,15 @@ class JMM_Admin {
             <?php endforeach; ?>
         </select>
         <p class="description"><?php _e('Select which map this marker belongs to.', 'jejer-map-marker'); ?></p>
+
+        <?php if ($is_new_post && !empty($maps)) : ?>
+            <div style="margin-top: 10px; padding: 10px; background: #fff8e5; border-left: 4px solid #ffb900; border-radius: 3px;">
+                <strong style="color: #826200;"><?php _e('Important:', 'jejer-map-marker'); ?></strong>
+                <p style="margin: 5px 0 0 0; color: #826200; font-size: 12px;">
+                    <?php _e('After selecting a map, please click "Save Draft" or "Publish" first to enable the marker location picker below.', 'jejer-map-marker'); ?>
+                </p>
+            </div>
+        <?php endif; ?>
 
         <?php if (empty($maps)) : ?>
             <p class="description" style="color: #d63638;">

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jejer Map Marker - Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: linear-gradient(135deg, #0073aa 0%, #005a87 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        nav {
+            background: #fff;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        nav a {
+            text-decoration: none;
+            color: #0073aa;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        nav a:hover {
+            background: #0073aa;
+            color: white;
+        }
+        main {
+            padding: 40px 0;
+        }
+        section {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        h2 {
+            color: #0073aa;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #0073aa;
+        }
+        h3 {
+            color: #333;
+            margin: 25px 0 15px;
+        }
+        h4 {
+            color: #555;
+            margin: 20px 0 10px;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        code {
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 14px;
+        }
+        .inline-code {
+            background: #e8e8e8;
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #c7254e;
+        }
+        .step {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #0073aa;
+        }
+        .step-number {
+            background: #0073aa;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .step-content {
+            flex: 1;
+        }
+        .step-content h4 {
+            margin-top: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background: #0073aa;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .tip {
+            background: #e7f5ff;
+            border-left: 4px solid #0073aa;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .tip strong {
+            color: #0073aa;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: -1px;
+        }
+        .tab {
+            padding: 10px 20px;
+            background: #e8e8e8;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .tab.active {
+            background: #2d2d2d;
+            color: white;
+            border-color: #2d2d2d;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            .step {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Jejer Map Marker</h1>
+            <p>Plugin WordPress untuk peta interaktif dengan marker</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#shortcode">Shortcode</a></li>
+            <li><a href="#elementor">Elementor</a></li>
+            <li><a href="#wpbakery">WPBakery</a></li>
+            <li><a href="#php">PHP Functions</a></li>
+            <li><a href="#css">CSS Customization</a></li>
+            <li><a href="#api">API Reference</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- SHORTCODE SECTION -->
+        <section id="shortcode">
+            <h2>Shortcode</h2>
+            <p>Cara termudah untuk menampilkan map di post atau page.</p>
+
+            <h3>Penggunaan Dasar</h3>
+            <pre><code>[jejer_map id="123"]</code></pre>
+
+            <div class="tip">
+                <strong>Tip:</strong> Ganti "123" dengan ID map Anda. ID dapat dilihat di daftar Maps atau di URL saat mengedit map.
+            </div>
+
+            <h3>Langkah-langkah</h3>
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Buka Post/Page Editor</h4>
+                    <p>Buka post atau page di mana Anda ingin menampilkan map.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Tambahkan Shortcode Block</h4>
+                    <p>Di Gutenberg, tambahkan block "Shortcode". Di Classic Editor, langsung paste di editor.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Masukkan Shortcode</h4>
+                    <p>Ketik shortcode dengan ID map yang benar:</p>
+                    <pre><code>[jejer_map id="123"]</code></pre>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Publish/Update</h4>
+                    <p>Klik Publish atau Update untuk menyimpan dan melihat hasilnya.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ELEMENTOR SECTION -->
+        <section id="elementor">
+            <h2>Elementor</h2>
+            <p>Integrasi native dengan Elementor page builder.</p>
+
+            <h3>Metode 1: Widget Jejer Map</h3>
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Buka Elementor Editor</h4>
+                    <p>Edit halaman dengan Elementor.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Cari Widget</h4>
+                    <p>Di panel kiri, ketik "Jejer Map" di kotak pencarian.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Drag & Drop</h4>
+                    <p>Drag widget ke area konten halaman.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Pilih Map</h4>
+                    <p>Di panel Settings, pilih map dari dropdown "Select Map".</p>
+                </div>
+            </div>
+
+            <h3>Metode 2: Shortcode Widget</h3>
+            <pre><code>1. Tambahkan widget "Shortcode"
+2. Masukkan: [jejer_map id="123"]
+3. Update halaman</code></pre>
+        </section>
+
+        <!-- WPBAKERY SECTION -->
+        <section id="wpbakery">
+            <h2>WPBakery Page Builder</h2>
+            <p>Integrasi dengan WPBakery (Visual Composer).</p>
+
+            <h3>Metode 1: Element Jejer Map</h3>
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Buka WPBakery Editor</h4>
+                    <p>Klik "Backend Editor" atau "Frontend Editor".</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Add Element</h4>
+                    <p>Klik tombol "+" untuk menambahkan element baru.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Cari Jejer Map</h4>
+                    <p>Di tab "Content", cari "Jejer Map" dan klik untuk menambahkan.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Konfigurasi</h4>
+                    <p>Pilih map dari dropdown dan klik "Save Changes".</p>
+                </div>
+            </div>
+
+            <h3>Metode 2: Raw HTML Element</h3>
+            <pre><code>1. Tambahkan element "Raw HTML"
+2. Masukkan: [jejer_map id="123"]
+3. Save Changes</code></pre>
+        </section>
+
+        <!-- PHP FUNCTIONS SECTION -->
+        <section id="php">
+            <h2>PHP Functions (Custom Theme)</h2>
+            <p>Untuk developer yang ingin menampilkan map di theme custom.</p>
+
+            <h3>Fungsi yang Tersedia</h3>
+
+            <table>
+                <tr>
+                    <th>Function</th>
+                    <th>Description</th>
+                    <th>Return</th>
+                </tr>
+                <tr>
+                    <td><code class="inline-code">jmm_display_map($id)</code></td>
+                    <td>Langsung menampilkan (echo) map</td>
+                    <td>void</td>
+                </tr>
+                <tr>
+                    <td><code class="inline-code">jmm_get_map($id)</code></td>
+                    <td>Mengembalikan HTML map</td>
+                    <td>string</td>
+                </tr>
+            </table>
+
+            <h3>Contoh Penggunaan</h3>
+
+            <h4>1. Display Map Langsung</h4>
+            <pre><code>&lt;?php
+// Di template file (page.php, single.php, dll)
+jmm_display_map(123);
+?&gt;</code></pre>
+
+            <h4>2. Get HTML dan Simpan di Variable</h4>
+            <pre><code>&lt;?php
+$map_html = jmm_get_map(123);
+echo '&lt;div class="my-wrapper"&gt;' . $map_html . '&lt;/div&gt;';
+?&gt;</code></pre>
+
+            <h4>3. Dengan do_shortcode</h4>
+            <pre><code>&lt;?php
+echo do_shortcode('[jejer_map id="123"]');
+?&gt;</code></pre>
+
+            <h4>4. Conditional Display</h4>
+            <pre><code>&lt;?php
+// Hanya di halaman contact
+if (is_page('contact')) {
+    jmm_display_map(123);
+}
+
+// Hanya untuk user yang login
+if (is_user_logged_in()) {
+    jmm_display_map(123);
+}
+?&gt;</code></pre>
+
+            <h4>5. Di Custom Loop</h4>
+            <pre><code>&lt;?php
+$locations = array(
+    'Jakarta'  =&gt; 101,
+    'Surabaya' =&gt; 102,
+    'Bandung'  =&gt; 103,
+);
+
+foreach ($locations as $city =&gt; $map_id) {
+    echo '&lt;div class="city-map"&gt;';
+    echo '&lt;h3&gt;' . $city . '&lt;/h3&gt;';
+    jmm_display_map($map_id);
+    echo '&lt;/div&gt;';
+}
+?&gt;</code></pre>
+
+            <h4>6. Di Template File Lengkap</h4>
+            <pre><code>&lt;?php get_header(); ?&gt;
+
+&lt;main class="site-main"&gt;
+    &lt;article&gt;
+        &lt;h1&gt;&lt;?php the_title(); ?&gt;&lt;/h1&gt;
+
+        &lt;div class="content"&gt;
+            &lt;?php the_content(); ?&gt;
+        &lt;/div&gt;
+
+        &lt;div class="location-map"&gt;
+            &lt;h2&gt;Lokasi Kami&lt;/h2&gt;
+            &lt;?php jmm_display_map(123); ?&gt;
+        &lt;/div&gt;
+    &lt;/article&gt;
+&lt;/main&gt;
+
+&lt;?php get_footer(); ?&gt;</code></pre>
+        </section>
+
+        <!-- CSS CUSTOMIZATION -->
+        <section id="css">
+            <h2>CSS Customization</h2>
+            <p>Kustomisasi tampilan map dengan CSS.</p>
+
+            <h3>CSS Classes</h3>
+            <table>
+                <tr>
+                    <th>Class</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code class="inline-code">.jmm-map-wrapper</code></td>
+                    <td>Wrapper container map</td>
+                </tr>
+                <tr>
+                    <td><code class="inline-code">.jmm-map</code></td>
+                    <td>Container map utama</td>
+                </tr>
+                <tr>
+                    <td><code class="inline-code">.jmm-fullscreen-btn</code></td>
+                    <td>Tombol fullscreen</td>
+                </tr>
+                <tr>
+                    <td><code class="inline-code">.jmm-modal</code></td>
+                    <td>Modal fullscreen</td>
+                </tr>
+                <tr>
+                    <td><code class="inline-code">.jmm-popup</code></td>
+                    <td>Popup marker</td>
+                </tr>
+                <tr>
+                    <td><code class="inline-code">.jmm-popup-image</code></td>
+                    <td>Gambar di popup</td>
+                </tr>
+                <tr>
+                    <td><code class="inline-code">.jmm-popup-title</code></td>
+                    <td>Judul popup</td>
+                </tr>
+                <tr>
+                    <td><code class="inline-code">.jmm-popup-description</code></td>
+                    <td>Deskripsi popup</td>
+                </tr>
+                <tr>
+                    <td><code class="inline-code">.jmm-popup-link</code></td>
+                    <td>Tombol link popup</td>
+                </tr>
+            </table>
+
+            <h3>Contoh Custom CSS</h3>
+            <pre><code>/* Mengubah tinggi map */
+.jmm-map {
+    height: 500px !important;
+}
+
+/* Custom border dan radius */
+.jmm-map {
+    border: 3px solid #0073aa;
+    border-radius: 15px;
+}
+
+/* Mengubah warna tombol link di popup */
+.jmm-popup-link {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%) !important;
+}
+
+/* Style tombol fullscreen */
+.jmm-fullscreen-btn {
+    background: #333 !important;
+}
+.jmm-fullscreen-btn svg {
+    color: #fff !important;
+}
+
+/* Custom popup width */
+.jmm-popup {
+    min-width: 350px;
+    max-width: 450px;
+}
+
+/* Hide fullscreen button */
+.jmm-fullscreen-btn {
+    display: none !important;
+}</code></pre>
+        </section>
+
+        <!-- API REFERENCE -->
+        <section id="api">
+            <h2>API Reference</h2>
+
+            <h3>Shortcode</h3>
+            <table>
+                <tr>
+                    <th>Attribute</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>id</td>
+                    <td>integer</td>
+                    <td>Yes</td>
+                    <td>ID dari map yang akan ditampilkan</td>
+                </tr>
+            </table>
+
+            <h3>PHP Functions</h3>
+            <table>
+                <tr>
+                    <th>Function</th>
+                    <th>Parameters</th>
+                    <th>Return</th>
+                </tr>
+                <tr>
+                    <td>jmm_display_map()</td>
+                    <td>$map_id (int)</td>
+                    <td>void - langsung echo</td>
+                </tr>
+                <tr>
+                    <td>jmm_get_map()</td>
+                    <td>$map_id (int)</td>
+                    <td>string - HTML map</td>
+                </tr>
+            </table>
+
+            <h3>Post Types</h3>
+            <table>
+                <tr>
+                    <th>Post Type</th>
+                    <th>Slug</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Map</td>
+                    <td>jmm_map</td>
+                    <td>Custom post type untuk maps</td>
+                </tr>
+                <tr>
+                    <td>Marker</td>
+                    <td>jmm_marker</td>
+                    <td>Custom post type untuk markers</td>
+                </tr>
+            </table>
+
+            <h3>Taxonomies</h3>
+            <table>
+                <tr>
+                    <th>Taxonomy</th>
+                    <th>Slug</th>
+                    <th>For Post Type</th>
+                </tr>
+                <tr>
+                    <td>Map Categories</td>
+                    <td>jmm_map_category</td>
+                    <td>jmm_map</td>
+                </tr>
+                <tr>
+                    <td>Marker Categories</td>
+                    <td>jmm_marker_category</td>
+                    <td>jmm_marker</td>
+                </tr>
+            </table>
+
+            <h3>Meta Keys</h3>
+            <h4>Map Meta</h4>
+            <table>
+                <tr>
+                    <th>Key</th>
+                    <th>Description</th>
+                </tr>
+                <tr><td>_jmm_map_type</td><td>Tipe map (openstreetmap/custom_image)</td></tr>
+                <tr><td>_jmm_center_lat</td><td>Latitude tengah</td></tr>
+                <tr><td>_jmm_center_lng</td><td>Longitude tengah</td></tr>
+                <tr><td>_jmm_zoom</td><td>Level zoom</td></tr>
+                <tr><td>_jmm_height</td><td>Tinggi map (px)</td></tr>
+                <tr><td>_jmm_fit_bounds</td><td>Auto fit markers (1/0)</td></tr>
+                <tr><td>_jmm_custom_image</td><td>ID gambar custom</td></tr>
+                <tr><td>_jmm_img_bounds_*</td><td>Geo bounds (north/south/east/west)</td></tr>
+            </table>
+
+            <h4>Marker Meta</h4>
+            <table>
+                <tr>
+                    <th>Key</th>
+                    <th>Description</th>
+                </tr>
+                <tr><td>_jmm_marker_map</td><td>ID map terkait</td></tr>
+                <tr><td>_jmm_marker_lat</td><td>Latitude marker</td></tr>
+                <tr><td>_jmm_marker_lng</td><td>Longitude marker</td></tr>
+                <tr><td>_jmm_marker_image</td><td>ID gambar popup</td></tr>
+                <tr><td>_jmm_marker_description</td><td>Deskripsi popup</td></tr>
+                <tr><td>_jmm_marker_url</td><td>URL link</td></tr>
+                <tr><td>_jmm_marker_url_text</td><td>Teks tombol link</td></tr>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>Jejer Map Marker v1.0.0 | Powered by <a href="https://leafletjs.com/">Leaflet.js</a> & <a href="https://www.openstreetmap.org/">OpenStreetMap</a></p>
+    </footer>
+</body>
+</html>

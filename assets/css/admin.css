@@ -1,0 +1,38 @@
+/**
+ * Admin Styles
+ */
+
+#jmm-map-preview,
+#jmm-marker-map {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#jmm-image-preview {
+    margin-bottom: 10px;
+}
+
+#jmm-image-preview img {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 5px;
+    background: #f9f9f9;
+}
+
+.jmm-marker-info {
+    padding: 10px;
+    background: #f0f0f1;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+/* Fix Leaflet z-index in admin */
+.leaflet-pane,
+.leaflet-control {
+    z-index: 99 !important;
+}
+
+.leaflet-top,
+.leaflet-bottom {
+    z-index: 100 !important;
+}
